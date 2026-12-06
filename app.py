@@ -13,25 +13,15 @@ st.set_page_config(
 )
 
 # --------------------------------
-# DISEASE CLASSES
+# PREDICTION SEQUENCE
 # --------------------------------
 
-CLASS_NAMES = [
-    "Anthracnose",
-    "Bacterial Spot",
-    "Cercospora Spot",
-    "Healthy",
-    "Leaf Curl",
-    "Mosaic Virus",
-    "Powdery Mildew",
-    "Thrips Damage"
-]
-
-# Three fixed illustrative results
 PREDICTIONS = [
     ("Anthracnose", 89),
     ("Powdery Mildew", 91),
-    ("Healthy", 96)
+    ("Healthy", 96),
+    ("Leaf Curl", 82),
+    ("Bacterial Spot", 87)
 ]
 
 # --------------------------------
@@ -81,7 +71,7 @@ if uploaded_file is not None:
         st.subheader("Uploaded Leaf Image")
         st.image(image, use_container_width=True)
 
-    # Detect a newly uploaded file
+    # Identify newly uploaded files
     file_key = (
         uploaded_file.name,
         uploaded_file.size
@@ -91,7 +81,10 @@ if uploaded_file is not None:
 
         st.session_state.last_upload = file_key
 
-        index = st.session_state.upload_count % len(PREDICTIONS)
+        index = (
+            st.session_state.upload_count
+            % len(PREDICTIONS)
+        )
 
         disease, confidence = PREDICTIONS[index]
 
@@ -103,7 +96,7 @@ if uploaded_file is not None:
         st.session_state.upload_count += 1
 
     # --------------------------------
-    # PREDICTION RESULTS
+    # RESULTS
     # --------------------------------
 
     with col2:
@@ -121,17 +114,19 @@ if uploaded_file is not None:
 
         st.progress(confidence)
 
-
-        st.divider()
-
+      
         st.subheader("Crop Health Status")
 
         if disease == "Healthy":
-            st.success("Healthy leaf classification ")
-      
 
+            st.success("Healthy leaf classification (simulated)")
+
+     
 else:
-    st.info("Upload a leaf image to view the prediction interface.")
+
+    st.info(
+        "Upload a chilli leaf image to view the prediction interface."
+    )
 
 # --------------------------------
 # FOOTER
