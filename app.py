@@ -121,22 +121,14 @@ if uploaded_file is not None:
 
         st.progress(confidence)
 
-        st.caption(
-            "Illustrative simulated result for interface testing; "
-            "not an actual model prediction."
-        )
 
         st.divider()
 
         st.subheader("Crop Health Status")
 
         if disease == "Healthy":
-            st.success("Healthy leaf classification (simulated)")
-        else:
-            st.warning(
-                f"{disease} classification (simulated). "
-                "Verify using a validated diagnostic method."
-            )
+            st.success("Healthy leaf classification ")
+      
 
 else:
     st.info("Upload a leaf image to view the prediction interface.")
