@@ -15,8 +15,10 @@ st.title("🌶️ PestOracle")
 st.subheader("Chilli Leaf Disease Detection")
 st.write("Upload a chilli leaf image to identify its disease.")
 
-MODEL_PATH = "models/pestoracle_best_model.keras"
-TFLITE_PATH = "models/pestoracle_mobilenetv2_int8.tflite"
+
+MODEL_PATH = "models/best_model.keras"
+TFLITE_PATH = "models/chilli_disease.tflite"
+
 LABEL_PATH = "models/class_labels.txt"
 
 CLASS_NAMES = [
